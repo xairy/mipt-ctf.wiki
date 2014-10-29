@@ -17,7 +17,7 @@ flag{7dcdb5a749c7f5280762d65278bd678c}
 Вот он флаг, осталось лишь его сдать.
 Это можно сделать, используя только bash.
 
-Для начала с помощью cut вырежем сам флаг:
+Для начала, с помощью cut вырежем сам флаг:
 ``` bash
 $ cat simple | cut -c 6-37
 7dcdb5a749c7f5280762d65278bd678c
@@ -34,3 +34,45 @@ xairy simple 7dcdb5a749c7f5280762d65278bd678c
 $ cat simple | cut -c 6-37 | awk '{print "xairy simple " $0}' | nc andreyknvl.com 9998
 Correct!
 ```
+
+## dense
+
+Посмотрим на тип файла dense:
+``` bash
+$ file dense 
+dense: Zip archive data, at least v2.0 to extract
+```
+
+Файл является zip архивом, распакуем его:
+``` bash
+$ unzip dense
+Archive:  dense
+replace dense? [y]es, [n]o, [A]ll, [N]one, [r]ename: y
+  inflating: dense
+```
+
+После распаковки получаем текстовый файл:
+``` bash
+$ file dense 
+dense: ASCII text
+$ head dense 
+7a16c7c75ece6f37fc9f680ce990b1fd1bd43132f35d22546dbd8df88142f89a2a14b231602ec417
+2fc42e4ed3a874e61d8c47cb19ff446a07b75fadb22095d106efe4c3f89a29755aafa578f1753872
+6460b996852047fddf2405db2e765fb9f3b930ce4224ca9180b39230bee37d3ace7de3d2d19d2456
+dbf61cc7b2e03ff142f42fd8f647f4134131c871fe8de273d1a9f5e0c892203cb95e6e44e517724b
+48ba8832ad5b57d2d274831e63a7c200520de13f19ad1da09c4dd574a804a6f8c396a412062af8f6
+0651d4cf54f051d58444de16f203436735718385c8ba71b53c39046255e62ab2dd918b1d660020ff
+4dfe88570a7dfc0c7cac8764558426533756960bc4da6f1328c713a3dfd3caf7f4afbd2b29372201
+8737870efdcf53131b02a427aabb5a101f4b9fa2ed7e37ba56d9d558176ea23002b7c87e30eb3d82
+8cd725c5850af7f8e168a2519c27432e3bc0ea0a6c05e743933463e9add96207794b57850cd21556
+556c3ae37ddbe7c910e9ddcd67a56aff142b469275bd94ec6e45d02bb5f81e7bf718d9654d9c69f5
+```
+
+Попробуем поискать в этом файле флаг:
+``` bash
+$ cat dense | grep "flag"
+978f3eace7e625df532a43aflag{4bf47e277be11d43b6817748359b8074}fa305888c9c097e2cd7
+```
+
+Ага, нашли.
+Далее вырезаем его с помощью cut, приписываем имя и название задачи с помощью awk и отправляем на сервер с помощью nc.
