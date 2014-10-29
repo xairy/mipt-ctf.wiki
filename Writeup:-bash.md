@@ -116,3 +116,17 @@ $ eog first
 ```
 
 ![](images/bash-apart-first.png)
+
+Название задачи apart и названия файлов first, second и third намекают на то, что последние три файла - это один файл, разбитый на несколько частей.
+Попробуем их склеить:
+``` bash
+$ cat first second third > result
+$ file result 
+result: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+$ eog result
+```
+
+![](images/bash-apart-result.png)
+
+Вот он флаг.
+Остается его перепечатать руками и сдать.
