@@ -76,3 +76,57 @@ $ cat dense | grep "flag"
 
 Ага, нашли.
 Далее вырезаем его с помощью cut, приписываем имя и название задачи с помощью awk и отправляем на сервер с помощью nc.
+
+## apart
+
+Посмотрим на тип файла apart:
+```
+$ file apart 
+apart: XZ compressed data
+```
+
+Погуглив или почитав man, можно узнать, что XZ архив можно распаковать с помощью tar вот так:
+``` bash
+$ tar -xJf apart
+```
+
+Более того, умный tar может сам догадаться до формата архива:
+``` bash
+$ tar -xf apart
+```
+
+После распаковки мы видим папку с тремя файлами:
+``` bash
+$ cd apart
+$ ls
+first  second  third
+```
+
+Посмотрим на типы этих файлов:
+``` bash
+$ file *
+first:  PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+second: data
+third:  data
+```
+
+Файл first является png изображением, но если попробовать его открыть, ничего интересного мы не увидим:
+``` bash
+$ eog first
+```
+
+![](images/bash-apart-first.png)
+
+Название задачи apart и названия файлов first, second и third намекают на то, что последние три файла - это один файл, разбитый на несколько частей.
+Попробуем их склеить:
+``` bash
+$ cat first second third > result
+$ file result 
+result: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+$ eog result
+```
+
+![](images/bash-apart-result.png)
+
+Вот он флаг.
+Остается его перепечатать руками и сдать.
