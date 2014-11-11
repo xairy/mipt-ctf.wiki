@@ -1,5 +1,7 @@
 Разбор [задачек по bash](https://github.com/xairy/mipt-ctf/tree/master/01-bash).
 
+# Задачи без звездочек
+
 ## simple
 
 Воспользовавшись утилитой file, можно увидеть, что simple - это просто текстовый файл:
@@ -245,3 +247,85 @@ Correct!
 ```
 
 Получилось, задача решена.
+
+# Задачи со звездочками
+
+## flip
+
+TODO
+
+```
+$ file flip 
+flip: ELF 64-bit LSB  executable, x86-64, version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.24, BuildID[sha1]=ebd136f0ec1a06e3da1fa8d9c71bf80b1d5a1bb8, not stripped
+```
+
+```
+$ objdump -DS flip | grep "<main>" -A 21
+000000000040059d <main>:
+  40059d:	55                   	push   %rbp
+  40059e:	48 89 e5             	mov    %rsp,%rbp
+  4005a1:	53                   	push   %rbx
+  4005a2:	48 83 ec 18          	sub    $0x18,%rsp
+  4005a6:	c6 45 ef 00          	movb   $0x0,-0x11(%rbp)
+  4005aa:	80 7d ef 00          	cmpb   $0x0,-0x11(%rbp)
+  4005ae:	74 22                	je     4005d2 <main+0x35>
+  4005b0:	e8 b0 ff ff ff       	callq  400565 <_Z3barv>
+  4005b5:	48 89 c3             	mov    %rax,%rbx
+  4005b8:	e8 70 ff ff ff       	callq  40052d <_Z3foov>
+  4005bd:	48 89 da             	mov    %rbx,%rdx
+  4005c0:	48 89 c6             	mov    %rax,%rsi
+  4005c3:	bf 64 06 40 00       	mov    $0x400664,%edi
+  4005c8:	b8 00 00 00 00       	mov    $0x0,%eax
+  4005cd:	e8 3e fe ff ff       	callq  400410 <printf@plt>
+  4005d2:	b8 00 00 00 00       	mov    $0x0,%eax
+  4005d7:	48 83 c4 18          	add    $0x18,%rsp
+  4005db:	5b                   	pop    %rbx
+  4005dc:	5d                   	pop    %rbp
+  4005dd:	c3                   	retq   
+  4005de:	66 90                	xchg   %ax,%ax
+```
+
+```
+$ chmod +x flip
+```
+
+```
+$ gdb flip
+GNU gdb (GDB) 7.8-gg2
+...
+Reading symbols from flip...done.
+Loading v16/v17 libstdc++ pretty-printers ...
+(gdb) break main
+Breakpoint 1 at 0x4005a6: file flip.cpp, line 20.
+(gdb) run
+Starting program: /usr/local/google/home/andreyknvl/Downloads/ctf/flip 
+
+Breakpoint 1, main () at flip.cpp:20
+20	flip.cpp: No such file or directory.
+(gdb) x/20i $pc
+=> 0x4005a6 <main()+9>:	movb   $0x0,-0x11(%rbp)
+   0x4005aa <main()+13>:	cmpb   $0x0,-0x11(%rbp)
+   0x4005ae <main()+17>:	je     0x4005d2 <main()+53>
+   0x4005b0 <main()+19>:	callq  0x400565 <bar()>
+   0x4005b5 <main()+24>:	mov    %rax,%rbx
+   0x4005b8 <main()+27>:	callq  0x40052d <foo()>
+   0x4005bd <main()+32>:	mov    %rbx,%rdx
+   0x4005c0 <main()+35>:	mov    %rax,%rsi
+   0x4005c3 <main()+38>:	mov    $0x400664,%edi
+   0x4005c8 <main()+43>:	mov    $0x0,%eax
+   0x4005cd <main()+48>:	callq  0x400410 <printf@plt>
+   0x4005d2 <main()+53>:	mov    $0x0,%eax
+   0x4005d7 <main()+58>:	add    $0x18,%rsp
+   0x4005db <main()+62>:	pop    %rbx
+   0x4005dc <main()+63>:	pop    %rbp
+   0x4005dd <main()+64>:	retq   
+   0x4005de:	xchg   %ax,%ax
+   0x4005e0 <__libc_csu_init>:	push   %r15
+   0x4005e2 <__libc_csu_init+2>:	mov    %edi,%r15d
+   0x4005e5 <__libc_csu_init+5>:	push   %r14
+(gdb) jump *0x4005b0
+Continuing at 0x4005b0.
+flag{30fff0281c29cf0799d9fcaea77379a9}
+[Inferior 1 (process 31785) exited normally]
+```
+
