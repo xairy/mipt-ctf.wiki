@@ -329,3 +329,21 @@ flag{30fff0281c29cf0799d9fcaea77379a9}
 [Inferior 1 (process 31785) exited normally]
 ```
 
+## hidden
+
+TODO
+
+```
+$ file .hidden 
+.hidden: ASCII text
+```
+
+```
+$ cat .hidden 
+666c61677b32313765303961666637636433346333346633376364313231346437663334377d
+```
+
+```
+$ echo -e `cat .hidden | sed 's/../\\\\x&/g'`
+flag{217e09aff7cd34c34f37cd1214d7f347}
+```
