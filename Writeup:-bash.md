@@ -1,6 +1,6 @@
 Разбор [задачек по bash](https://github.com/xairy/mipt-ctf/tree/master/01-bash).
 
-# Задачи без звездочек
+# Простые задачи
 
 ## simple
 
@@ -248,19 +248,45 @@ Correct!
 
 Получилось, задача решена.
 
-# Задачи со звездочками
+# Сложные задачи
+
+Для решения этих задачек требовалось чуть больше знаний, чем давалось на паре.
+Некоторые из задачек на темы, которые мы будем рассматривать в дальнейшем, поэтому не страшно, если их решения непонятны.
 
 ## flip
 
-TODO
+Посмотрим на тип файла flip:
 
 ```
 $ file flip 
 flip: ELF 64-bit LSB  executable, x86-64, version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.24, BuildID[sha1]=ebd136f0ec1a06e3da1fa8d9c71bf80b1d5a1bb8, not stripped
 ```
 
+Это бинарный (исполняемый файл).
+
+Иногда, некоторое представление о там, что же происходит в бинарника, можно получить, посмотрев какие строки в нем содержатся:
+
 ```
-$ objdump -DS flip | grep "<main>" -A 21
+$ strings flip
+/lib64/ld-linux-x86-64.so.2
+libc.so.6
+printf
+__libc_start_main
+__gmon_start__
+GLIBC_2.2.5
+UH-@
+UH-@
+[]A\A]A^A_
+flag{%016llx%016llx}
+;*3$"
+```
+
+Судя по строке "flag{%016llx%016llx}", бинарник должен напечатать флаг в соответствующем формате.
+
+Посмотрим что происходит в функции main:
+
+```
+$ objdump -dC flip | grep "<main>" -A 21
 000000000040059d <main>:
   40059d:	55                   	push   %rbp
   40059e:	48 89 e5             	mov    %rsp,%rbp
@@ -269,9 +295,9 @@ $ objdump -DS flip | grep "<main>" -A 21
   4005a6:	c6 45 ef 00          	movb   $0x0,-0x11(%rbp)
   4005aa:	80 7d ef 00          	cmpb   $0x0,-0x11(%rbp)
   4005ae:	74 22                	je     4005d2 <main+0x35>
-  4005b0:	e8 b0 ff ff ff       	callq  400565 <_Z3barv>
+  4005b0:	e8 b0 ff ff ff       	callq  400565 <bar()>
   4005b5:	48 89 c3             	mov    %rax,%rbx
-  4005b8:	e8 70 ff ff ff       	callq  40052d <_Z3foov>
+  4005b8:	e8 70 ff ff ff       	callq  40052d <foo()>
   4005bd:	48 89 da             	mov    %rbx,%rdx
   4005c0:	48 89 c6             	mov    %rax,%rsi
   4005c3:	bf 64 06 40 00       	mov    $0x400664,%edi
@@ -285,11 +311,15 @@ $ objdump -DS flip | grep "<main>" -A 21
   4005de:	66 90                	xchg   %ax,%ax
 ```
 
-```
-$ chmod +x flip
-```
+В начале функции происходит бессмысленное сравнение 0 и 0 (инструкции по адресам 4005a6 и 4005aa), после чего происходит переход в конец функции (инструкция 4005ae).
+
+Судя по всему блок кода, следующий сразу за инструкцией перехода, не исполняется.
+В этом блоке кода происходит вызов функций foo() и bar() и их результат вместе со строкой формата передается функции printf().
+
+Попробуем в дебаггере перейти на инструкцию, следующую сразу за инструкцией перехода:
 
 ```
+$ chmod +x flip
 $ gdb flip
 GNU gdb (GDB) 7.8-gg2
 ...
@@ -328,6 +358,8 @@ Continuing at 0x4005b0.
 flag{30fff0281c29cf0799d9fcaea77379a9}
 [Inferior 1 (process 31785) exited normally]
 ```
+
+Вот он флаг.
 
 ## hidden
 
