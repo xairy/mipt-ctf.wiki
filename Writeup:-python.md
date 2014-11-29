@@ -2,7 +2,7 @@
 
 # Простые задачи
 
-## Simple
+## simple
 
 TODO
 
@@ -69,6 +69,6 @@ TODO
 
 http://jonathanzong.com/picoctf/2013/05/07/python-eval-5-140
 
-## QR Code
+## qrcode
 
 TODO
