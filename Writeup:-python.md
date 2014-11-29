@@ -27,7 +27,7 @@ ffaba981b4a2bfc8b44dda56783cfe1b
 Success!
 ```
 
-## biwise
+## bitwise
 
 TODO
 
