@@ -163,3 +163,5 @@ http://jonathanzong.com/picoctf/2013/05/07/python-eval-5-140
 ## qrcode
 
 TODO
+
+![](http://habrastorage.org/storage1/c414d5a9/8bfbe1ca/77b1f590/94219f40.png)
