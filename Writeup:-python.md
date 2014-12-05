@@ -200,7 +200,10 @@ You must guess a 5-digit code!
 
 ## eval3
 
-TODO
+В этой задачке возможность импортировать модули с помощью встроенной функции `__import__` у нас отобрали.
+Но зато оставили нам уже заимпортированный модуль `path`.
+
+Если внимательно посмотреть на его атрибуты с помощью функции `dir`, то можно заметить, что `path` содержит ссылку на модуль `os`:
 
 ```
 $ python
@@ -211,6 +214,8 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> dir(path)
 ['__all__', '__builtins__', '__doc__', '__file__', '__name__', '__package__', '_joinrealpath', '_unicode', '_uvarprog', '_varprog', 'abspath', 'altsep', 'basename', 'commonprefix', 'curdir', 'defpath', 'devnull', 'dirname', 'exists', 'expanduser', 'expandvars', 'extsep', 'genericpath', 'getatime', 'getctime', 'getmtime', 'getsize', 'isabs', 'isdir', 'isfile', 'islink', 'ismount', 'join', 'lexists', 'normcase', 'normpath', 'os', 'pardir', 'pathsep', 'realpath', 'relpath', 'samefile', 'sameopenfile', 'samestat', 'sep', 'split', 'splitdrive', 'splitext', 'stat', 'supports_unicode_filenames', 'sys', 'walk', 'warnings']
 ```
+
+А значит можно все также воспользоваться функцией `execlp` и получить доступ к консоли:
 
 ```
 $ nc python.picoctf.com 6363
