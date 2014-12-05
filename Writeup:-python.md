@@ -241,7 +241,7 @@ http://jonathanzong.com/picoctf/2013/05/08/python-eval-3-110
 
 ## eval4
 
-TODO
+http://jonathanzong.com/picoctf/2013/05/08/python-eval-4-130
 
 ## eval5
 
