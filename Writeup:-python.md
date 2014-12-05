@@ -1,5 +1,9 @@
 Разбор [задачек по Питону](https://github.com/xairy/mipt-ctf/tree/master/02-python).
 
+# Контест
+
+Решения задачек с контеста лежат [здесь](https://github.com/xairy/mipt-ctf/tree/master/02-python/contest).
+
 # Простые задачи
 
 ## simple
