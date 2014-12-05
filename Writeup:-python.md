@@ -257,7 +257,51 @@ http://jonathanzong.com/picoctf/2013/05/07/python-eval-5-140
 Порядок остальных фрагментов можно перебрать с помощью небольшого скрипта на Питоне:
 
 ```
-TODO
+#!/usr/bin/python
+
+import itertools
+from PIL import Image
+from qrtools import QR
+
+side = 275
+
+src = {}
+
+for i in xrange(1, 10):
+  name = str(i) + '.png'
+  src[i] = Image.open(name)
+
+def perm_to_layout(perm):
+  layout = [
+    [5,       perm[0], 6      ],
+    [perm[1], perm[2], perm[3]],
+    [2,       perm[4], 7      ]
+  ]
+  return layout
+
+def layout_to_picture(layout):
+  dst = Image.new('RGB', (3 * side, 3 * side), 'white')
+  for y, row in enumerate(layout):
+    for x, elem in enumerate(row):
+      dst.paste(src[elem], (x * side, y * side))
+  return dst
+
+def picture_to_code(pic_name):
+  code = QR(filename=pic_name)
+  if code.decode():
+    return code.data
+  return None
+
+for perm in itertools.permutations([1, 3, 4, 8, 9]):
+  print perm
+  layout = perm_to_layout(perm)
+  pic = layout_to_picture(layout)
+  pic.save('tmp.png')
+  code = picture_to_code('tmp.png')
+  if code != None:
+    print 'Success: ' + code
+  else:
+    print 'Fail!'
 ```
 
 ```
