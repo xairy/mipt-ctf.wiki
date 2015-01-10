@@ -2,7 +2,87 @@
 
 # Простые задачки
 
+## simple
+
 TODO
+
+```
+$ python
+>>> a = '01100010 01101001 01100111 01011111 01100010 01110010 01101111 01110100 01101000 01100101 01110010 01011111 01101001 01110011 01011111 01110111 01100001 01110100 01100011 01101000 01101001 01101110 01100111 01011111 01111001 01101111 01110101'
+>>> ''.join(map(lambda x: chr(int(x, 2)), a.split()))
+'big_brother_is_watching_you'
+```
+
+## 46esab
+
+TODO
+
+```
+$ echo 'Kw2bvN2X5JXZ29VeyVmdflnclZ3Xzl2X0YTZzFmY' | rev | base64 --decode
+base64_is_very_very_very_cool
+```
+
+## steps
+
+TODO
+
+```
+$ python
+>>> a = '5647686c636d56666257463558324a6c58323168626e6c666333526c63484d3d'
+>>> ''.join(map(lambda (x, y): chr(int(x + y, 16)), zip(a[::2], a[1::2])))
+'VGhlcmVfbWF5X2JlX21hbnlfc3RlcHM='
+```
+
+```
+>>> import base64
+>>> b = ''.join(map(lambda (x, y): chr(int(x + y, 16)), zip(a[::2], a[1::2])))
+>>> base64.b64decode(b)
+'There_may_be_many_steps'
+```
+
+## caesar
+
+TODO
+
+```
+$ python
+>>> a = 'Wkh_Txlfn_Eurzq_Ira_Mxpsv_Ryhu_Wkh_Odcb_Grj'
+>>> import string
+>>> def rotn(n):
+...   from string import ascii_lowercase as lc, ascii_uppercase as uc
+...   lookup = string.maketrans(lc + uc, lc[n:] + lc[:n] + uc[n:] + uc[:n])
+...   return lookup
+... 
+>>> for n in xrange(26):
+...   a.translate(rotn(n))
+... 
+'Wkh_Txlfn_Eurzq_Ira_Mxpsv_Ryhu_Wkh_Odcb_Grj'
+'Xli_Uymgo_Fvsar_Jsb_Nyqtw_Sziv_Xli_Pedc_Hsk'
+'Ymj_Vznhp_Gwtbs_Ktc_Ozrux_Tajw_Ymj_Qfed_Itl'
+'Znk_Waoiq_Hxuct_Lud_Pasvy_Ubkx_Znk_Rgfe_Jum'
+'Aol_Xbpjr_Iyvdu_Mve_Qbtwz_Vcly_Aol_Shgf_Kvn'
+'Bpm_Ycqks_Jzwev_Nwf_Rcuxa_Wdmz_Bpm_Tihg_Lwo'
+'Cqn_Zdrlt_Kaxfw_Oxg_Sdvyb_Xena_Cqn_Ujih_Mxp'
+'Dro_Aesmu_Lbygx_Pyh_Tewzc_Yfob_Dro_Vkji_Nyq'
+'Esp_Bftnv_Mczhy_Qzi_Ufxad_Zgpc_Esp_Wlkj_Ozr'
+'Ftq_Cguow_Ndaiz_Raj_Vgybe_Ahqd_Ftq_Xmlk_Pas'
+'Gur_Dhvpx_Oebja_Sbk_Whzcf_Bire_Gur_Ynml_Qbt'
+'Hvs_Eiwqy_Pfckb_Tcl_Xiadg_Cjsf_Hvs_Zonm_Rcu'
+'Iwt_Fjxrz_Qgdlc_Udm_Yjbeh_Dktg_Iwt_Apon_Sdv'
+'Jxu_Gkysa_Rhemd_Ven_Zkcfi_Eluh_Jxu_Bqpo_Tew'
+'Kyv_Hlztb_Sifne_Wfo_Aldgj_Fmvi_Kyv_Crqp_Ufx'
+'Lzw_Imauc_Tjgof_Xgp_Bmehk_Gnwj_Lzw_Dsrq_Vgy'
+'Max_Jnbvd_Ukhpg_Yhq_Cnfil_Hoxk_Max_Etsr_Whz'
+'Nby_Kocwe_Vliqh_Zir_Dogjm_Ipyl_Nby_Futs_Xia'
+'Ocz_Lpdxf_Wmjri_Ajs_Ephkn_Jqzm_Ocz_Gvut_Yjb'
+'Pda_Mqeyg_Xnksj_Bkt_Fqilo_Kran_Pda_Hwvu_Zkc'
+'Qeb_Nrfzh_Yoltk_Clu_Grjmp_Lsbo_Qeb_Ixwv_Ald'
+'Rfc_Osgai_Zpmul_Dmv_Hsknq_Mtcp_Rfc_Jyxw_Bme'
+'Sgd_Pthbj_Aqnvm_Enw_Itlor_Nudq_Sgd_Kzyx_Cnf'
+'The_Quick_Brown_Fox_Jumps_Over_The_Lazy_Dog'
+'Uif_Rvjdl_Cspxo_Gpy_Kvnqt_Pwfs_Uif_Mbaz_Eph'
+'Vjg_Swkem_Dtqyp_Hqz_Lworu_Qxgt_Vjg_Ncba_Fqi'
+```
 
 # Сложные задачки
 
