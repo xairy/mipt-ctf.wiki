@@ -84,6 +84,45 @@ $ python
 'Vjg_Swkem_Dtqyp_Hqz_Lworu_Qxgt_Vjg_Ncba_Fqi'
 ```
 
+## start
+
+```
+$ python
+>>> f = open('start.dat', 'r')
+>>> a = f.read()
+>>> f.close()
+>>> import string
+>>> for c in string.lowercase:
+...   ''.join(map(lambda x: chr(ord(x) ^ ord(c)), a))
+... 
+'Vc"%eNbEpce0'
+'U`!&fMaFs`f3'
+"Ta 'gL`Grag2"
+"Sf' `Kg@uf`5"
+'Rg&!aJfAtga4'
+'Qd%"bIeBwdb7'
+'Pe$#cHdCvec6'
+'_j+,lGkLyjl9'
+'^k*-mFjMxkm8'
+']h).nEiN{hn;'
+'\\i(/oDhOzio:'
+'[n/(hCoH}nh='
+'Zo.)iBnI|oi<'
+'Yl-*jAmJ\x7flj?'
+'Xm,+k@lK~mk>'
+'Gr34t_sTart!'
+'Fs25u^rU`su '
+'Ep16v]qVcpv#'
+'Dq07w\\pWbqw"'
+'Cv70p[wPevp%'
+'Bw61qZvQdwq$'
+"At52rYuRgtr'"
+'@u43sXtSfus&'
+'Oz;<|W{\\iz|)'
+'N{:=}Vz]h{}('
+'Mx9>~Uy^kx~+'
+```
+
 # Сложные задачки
 
 TODO
