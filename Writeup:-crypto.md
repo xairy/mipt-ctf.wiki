@@ -50,8 +50,8 @@ $ python
 >>> import string
 >>> def rotn(n):
 ...   from string import ascii_lowercase as lc, ascii_uppercase as uc
-...   lookup = string.maketrans(lc + uc, lc[n:] + lc[:n] + uc[n:] + uc[:n])
-...   return lookup
+...   mapping = string.maketrans(lc + uc, lc[n:] + lc[:n] + uc[n:] + uc[:n])
+...   return mapping
 ... 
 >>> for n in xrange(26):
 ...   a.translate(rotn(n))
