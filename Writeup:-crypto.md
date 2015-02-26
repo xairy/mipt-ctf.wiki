@@ -49,7 +49,8 @@ $ python
 
 ## caesar
 
-TODO
+Название задачки намекает, что строка была зашифрована шифром Цезаря.
+Переберем все возможные сдвиги и для каждого из них выпишем результат дешифровки.
 
 ```
 $ python
@@ -90,6 +91,8 @@ $ python
 'Uif_Rvjdl_Cspxo_Gpy_Kvnqt_Pwfs_Uif_Mbaz_Eph'
 'Vjg_Swkem_Dtqyp_Hqz_Lworu_Qxgt_Vjg_Ncba_Fqi'
 ```
+
+В глаза сразу бросается строка 'The_Quick_Brown_Fox_Jumps_Over_The_Lazy_Dog', она и является флагом.
 
 ## start
 
