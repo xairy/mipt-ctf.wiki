@@ -15,7 +15,8 @@ $ python
 
 ## 46esab
 
-TODO
+Название задачки - это перевернутая строка 'base64'.
+Попробуем развернуть строку из условия и раскодировать с помощью base64.
 
 ```
 $ echo 'Kw2bvN2X5JXZ29VeyVmdflnclZ3Xzl2X0YTZzFmY' | rev | base64 --decode
