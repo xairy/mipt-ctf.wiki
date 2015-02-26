@@ -156,5 +156,5 @@ $ python
 
 В результате получим что-то типа:
 
-![](images/сrypto-analysis.png)
+![](images/crypto-analysis.png)
 
