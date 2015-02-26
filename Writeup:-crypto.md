@@ -158,3 +158,4 @@ $ python
 
 ![](images/crypto-analysis.png)
 
+Если поискать в интернете по фрагменту этого текста, то сразу найдется его автор, William Shakespeare.
