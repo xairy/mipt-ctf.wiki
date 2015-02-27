@@ -249,3 +249,7 @@ for i in xrange(l):
 ```
 
 Получился ключ 'license' (ура, осмысленное слово!), который можно использовать для расшифровки зашифрованного текста.
+
+## mary
+
+Смотреть [здесь](https://github.com/ctfs/write-ups-2014/tree/master/ructf-2014-quals/crypto-200).
